@@ -1,0 +1,13 @@
+[
+  {"prompt": "Take 17 from 90"},
+  {"prompt": "I have 8 boxes and I have to split equally 24 eggs. How many per box?"},
+  {"prompt": "Subtract 3 from -10"},
+  {"prompt": "Add seven and a half to twelve."},
+  {"prompt": "Add 1,000 and 250."},
+  {"prompt": "What's the difference between 10 and 3?"},
+  {"prompt": "What is half of 50?"},
+  {"prompt": "Reverse the text: it's 5 o'clock"},
+  {"prompt": "Reverse '😀 ok'"},
+  {"prompt": "Count how many times 'the' appears in 'The theme of the thesis', ignoring case."},
+  {"prompt": "Replace every digit in 'Call 555-0199' with #."}
+]

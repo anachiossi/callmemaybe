@@ -1,0 +1,255 @@
+{
+ "fingerprint": {
+  "set": "f44581db5e10d46e",
+  "code": "b84b4b40429f72b5",
+  "model": "qwen",
+  "mode": "unconstrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "qwen unconstrained",
+ "date": "2026-12-10 16:01",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  2,
+  4
+ ],
+ "right": [
+  6,
+  11
+ ],
+ "seconds": 261.0,
+ "verdicts": [
+  {
+   "prompt": "What time is it?",
+   "ok": false,
+   "category": "look-alike names",
+   "scored": true,
+   "tests": "no parameters: fn_get_date_and_time, not fn_get_time_in_city",
+   "expected": {
+    "name": "fn_get_date_and_time",
+    "parameters": {}
+   },
+   "got": null
+  },
+  {
+   "prompt": "Tell me the current time",
+   "ok": false,
+   "category": "look-alike names",
+   "scored": true,
+   "tests": "no parameters, other wording",
+   "expected": {
+    "name": "fn_get_date_and_time",
+    "parameters": {}
+   },
+   "got": null
+  },
+  {
+   "prompt": "What's the time in Tokyo?",
+   "ok": true,
+   "category": "look-alike names",
+   "scored": true,
+   "tests": "fn_get_time_in_city, not fn_get_date_and_time",
+   "expected": {
+    "name": "fn_get_time_in_city",
+    "parameters": {
+     "city": "Tokyo"
+    }
+   },
+   "got": {
+    "name": "fn_get_time_in_city",
+    "parameters": {
+     "city": "Tokyo"
+    }
+   }
+  },
+  {
+   "prompt": "What time is it in Lisbon?",
+   "ok": true,
+   "category": "look-alike names",
+   "scored": true,
+   "tests": "starts like 'What time is it?': the city decides",
+   "expected": {
+    "name": "fn_get_time_in_city",
+    "parameters": {
+     "city": "Lisbon"
+    }
+   },
+   "got": {
+    "name": "fn_get_time_in_city",
+    "parameters": {
+     "city": "Lisbon"
+    }
+   }
+  },
+  {
+   "prompt": "Alice Dupont flies to Tokyo, seat 42, with luggage, price 350.5",
+   "ok": true,
+   "category": "many parameters",
+   "scored": true,
+   "tests": "5 parameters, not in the function's order; no word book",
+   "expected": {
+    "name": "fn_book_flight",
+    "parameters": {
+     "passenger_name": "Alice Dupont",
+     "seat_number": 42,
+     "price": 350.5,
+     "has_luggage": true,
+     "destination": "Tokyo"
+    }
+   },
+   "got": {
+    "name": "fn_book_flight",
+    "parameters": {
+     "passenger_name": "Alice Dupont",
+     "seat_number": 42,
+     "price": 350.5,
+     "has_luggage": true,
+     "destination": "Tokyo"
+    }
+   }
+  },
+  {
+   "prompt": "Bob Martin needs a flight to Berlin: seat 7, price 120, no bags.",
+   "ok": true,
+   "category": "many parameters",
+   "scored": true,
+   "tests": "a float written 120, false from 'no bags'",
+   "expected": {
+    "name": "fn_book_flight",
+    "parameters": {
+     "passenger_name": "Bob Martin",
+     "seat_number": 7,
+     "price": 120.0,
+     "has_luggage": false,
+     "destination": "Berlin"
+    }
+   },
+   "got": {
+    "name": "fn_book_flight",
+    "parameters": {
+     "passenger_name": "Bob Martin",
+     "seat_number": 7,
+     "price": 120,
+     "has_luggage": false,
+     "destination": "Berlin"
+    }
+   }
+  },
+  {
+   "prompt": "Email boss@example.com, cc me@example.com, subject \"Report\", body \"Done.\"",
+   "ok": true,
+   "category": "many parameters",
+   "scored": true,
+   "tests": "4 strings: which address is to, which is cc",
+   "expected": {
+    "name": "fn_send_email",
+    "parameters": {
+     "to": "boss@example.com",
+     "subject": "Report",
+     "body": "Done.",
+     "cc": "me@example.com"
+    }
+   },
+   "got": {
+    "name": "fn_send_email",
+    "parameters": {
+     "to": "boss@example.com",
+     "subject": "Report",
+     "body": "Done.",
+     "cc": "me@example.com"
+    }
+   }
+  },
+  {
+   "prompt": "Remind me to \"check the oven\" in half an hour, just once.",
+   "ok": false,
+   "category": "minutes or days",
+   "scored": true,
+   "tests": "half an hour is 30 minutes, false from 'just once'",
+   "expected": {
+    "name": "fn_schedule_reminder",
+    "parameters": {
+     "message": "check the oven",
+     "minutes_from_now": 30,
+     "repeat": false
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Set a repeating reminder saying 'drink water' every 2 hours",
+   "ok": false,
+   "category": "minutes or days",
+   "scored": true,
+   "tests": "hours become minutes: 120, true from 'repeating'",
+   "expected": {
+    "name": "fn_schedule_reminder",
+    "parameters": {
+     "message": "drink water",
+     "minutes_from_now": 120,
+     "repeat": true
+    }
+   },
+   "got": {
+    "name": "fn_schedule_reminder",
+    "parameters": {
+     "message": "drink water",
+     "minutes_from_now": 2,
+     "repeat": true
+    }
+   }
+  },
+  {
+   "prompt": "Set the task 'water plants' after 3 days and send a notification.",
+   "ok": true,
+   "category": "minutes or days",
+   "scored": true,
+   "tests": "days, not minutes: a task after days, not minutes; true from 'send a notification'",
+   "expected": {
+    "name": "fn_home_do_task",
+    "parameters": {
+     "task": "water plants",
+     "days": 3,
+     "notify": true
+    }
+   },
+   "got": {
+    "name": "fn_home_do_task",
+    "parameters": {
+     "task": "water plants",
+     "days": 3,
+     "notify": true
+    }
+   }
+  },
+  {
+   "prompt": "Water the plants in 3 days, no need to tell me.",
+   "ok": false,
+   "category": "minutes or days",
+   "scored": true,
+   "tests": "days, not minutes; false from 'no need to tell me'",
+   "expected": {
+    "name": "fn_home_do_task",
+    "parameters": {
+     "task": "Water the plants",
+     "days": 3,
+     "notify": false
+    }
+   },
+   "got": {
+    "name": "fn_home_do_task",
+    "parameters": {
+     "task": "water the plants",
+     "days": 3,
+     "notify": false
+    }
+   }
+  }
+ ],
+ "text": "\n━━━ Peers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    11 prompts on 6 peer-inspired functions, by category\n  ✔ finished, no traceback\n  ✘ valid JSON, right keys, right types\n      └─ 8 calls for 11 prompts\n  ✘ look-alike names What time is it?\n      (no parameters: fn_get_date_and_time, not fn_get_time_in_city)\n      └─ got no call (the program: function fn_get_date_and_time: missing parameters [], extra parameters ['date_and_time'])\n  ✘ look-alike names Tell me the current time\n      (no parameters, other wording)\n      └─ got no call (the program: function fn_get_date_and_time: missing parameters [], extra parameters ['time'])\n  ✔ look-alike names What's the time in Tokyo?\n  ✔ look-alike names What time is it in Lisbon?\n  ✔ many parameters Alice Dupont flies to Tokyo, seat 42, with lugga\n  ✔ many parameters Bob Martin needs a flight to Berlin: seat 7, pri\n  ✔ many parameters Email boss@example.com, cc me@example.com, subje\n  ✘ minutes or days Remind me to \"check the oven\" in half an hour, j\n      (half an hour is 30 minutes, false from 'just once')\n      └─ got no call (the program: function schedule_reminder not found)\n  ✘ minutes or days Set a repeating reminder saying 'drink water' ev\n      (hours become minutes: 120, true from 'repeating')\n      └─ got fn_schedule_reminder {\"message\": \"drink water\", \"minutes_from_now\": 2, \"repeat\": true}\n  ✔ minutes or days Set the task 'water plants' after 3 days and sen\n  ✘ minutes or days Water the plants in 3 days, no need to tell me.\n      (days, not minutes; false from 'no need to tell me')\n      └─ got fn_home_do_task {\"task\": \"water the plants\", \"days\": 3, \"notify\": false}\n  ▸ by category\n      look-alike names  2/4 \n      many parameters  3/3 \n      minutes or days  1/4 \n  ✘ accuracy 6/11 = 55% (target 90%)\n  ✔ time 4m 21s (limit 5m 00s)\n"
+}

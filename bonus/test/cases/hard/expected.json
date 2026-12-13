@@ -1,0 +1,13 @@
+[
+  {"prompt": "Take 17 from 90", "category": "word order", "name": "fn_subtract_numbers", "parameters": {"a": 90.0, "b": 17.0}},
+  {"prompt": "I have 8 boxes and I have to split equally 24 eggs. How many per box?", "category": "word order", "name": "fn_divide_numbers", "parameters": {"dividend": 24.0, "divisor": 8.0}},
+  {"prompt": "Subtract 3 from -10", "category": "word order", "name": "fn_subtract_numbers", "parameters": {"a": -10.0, "b": 3.0}},
+  {"prompt": "Add seven and a half to twelve.", "category": "number formats", "name": "fn_add_numbers", "parameters": {"a": 7.5, "b": 12.0}, "also": [{"name": "fn_add_numbers", "parameters": {"a": 12.0, "b": 7.5}}]},
+  {"prompt": "Add 1,000 and 250.", "category": "number formats", "name": "fn_add_numbers", "parameters": {"a": 1000.0, "b": 250.0}, "also": [{"name": "fn_add_numbers", "parameters": {"a": 250.0, "b": 1000.0}}]},
+  {"prompt": "What's the difference between 10 and 3?", "category": "plain words", "name": "fn_subtract_numbers", "parameters": {"a": 10.0, "b": 3.0}},
+  {"prompt": "What is half of 50?", "category": "plain words", "name": "fn_divide_numbers", "parameters": {"dividend": 50.0, "divisor": 2.0}, "tests": "the 2 is not written: it hides in the word half"},
+  {"prompt": "Reverse the text: it's 5 o'clock", "category": "strings", "name": "fn_reverse_string", "parameters": {"s": "it's 5 o'clock"}},
+  {"prompt": "Reverse '😀 ok'", "category": "strings", "name": "fn_reverse_string", "parameters": {"s": "😀 ok"}},
+  {"prompt": "Count how many times 'the' appears in 'The theme of the thesis', ignoring case.", "category": "counting", "name": "fn_count_occurrences", "parameters": {"text": "The theme of the thesis", "substring": "the", "case_sensitive": false}},
+  {"prompt": "Replace every digit in 'Call 555-0199' with #.", "category": "regex", "name": "fn_substitute_string_with_regex", "parameters": {"source_string": "Call 555-0199", "regex": "[0-9]", "replacement": "#"}}
+]

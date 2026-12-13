@@ -1,0 +1,13 @@
+[
+  {"prompt": "What time is it?"},
+  {"prompt": "Tell me the current time"},
+  {"prompt": "What's the time in Tokyo?"},
+  {"prompt": "What time is it in Lisbon?"},
+  {"prompt": "Alice Dupont flies to Tokyo, seat 42, with luggage, price 350.5"},
+  {"prompt": "Bob Martin needs a flight to Berlin: seat 7, price 120, no bags."},
+  {"prompt": "Email boss@example.com, cc me@example.com, subject \"Report\", body \"Done.\""},
+  {"prompt": "Remind me to \"check the oven\" in half an hour, just once."},
+  {"prompt": "Set a repeating reminder saying 'drink water' every 2 hours"},
+  {"prompt": "Set the task 'water plants' after 3 days and send a notification."},
+  {"prompt": "Water the plants in 3 days, no need to tell me."}
+]

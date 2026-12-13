@@ -1,0 +1,7 @@
+[
+  42,
+  {"name": "", "description": "empty name", "parameters": {}},
+  {"name": "fn_a", "description": "unknown type", "parameters": {"x": {"type": "foo"}}},
+  {"name": "fn_b", "description": "quote in name", "parameters": {"x\"y": {"type": "string"}}},
+  {"description": "no name", "parameters": {}}
+]

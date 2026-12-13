@@ -1,0 +1,229 @@
+{
+ "fingerprint": {
+  "set": "a647301e5ab5e460",
+  "code": "b84b4b40429f72b5",
+  "model": "olmo",
+  "mode": "unconstrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "olmo unconstrained",
+ "date": "2026-12-10 17:05",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  2,
+  5
+ ],
+ "right": [
+  4,
+  11
+ ],
+ "seconds": 398.4,
+ "verdicts": [
+  {
+   "prompt": "What is the sum of 2 and 3?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 2.0,
+     "b": 3.0
+    }
+   },
+   "got": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 2,
+     "b": 3
+    }
+   }
+  },
+  {
+   "prompt": "What is the sum of 265 and 345?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 265.0,
+     "b": 345.0
+    }
+   },
+   "got": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 265,
+     "b": 345
+    }
+   }
+  },
+  {
+   "prompt": "Greet shrek",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_greet",
+    "parameters": {
+     "name": "shrek"
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Greet john",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_greet",
+    "parameters": {
+     "name": "john"
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Reverse the string 'hello'",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "hello"
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Reverse the string 'world'",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "world"
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "What is the square root of 16?",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 16.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Calculate the square root of 144",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 144.0
+    }
+   },
+   "got": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 144
+    }
+   }
+  },
+  {
+   "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Hello 34 I'm 233 years old",
+     "regex": "[0-9]+",
+     "replacement": "NUMBERS"
+    }
+   },
+   "got": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Hello 34 I'm 233 years old",
+     "regex": "34",
+     "replacement": "NUMBERS"
+    }
+   }
+  },
+  {
+   "prompt": "Replace all vowels in 'Programming is fun' with asterisks",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Programming is fun",
+     "regex": "[aeiouAEIOU]",
+     "replacement": "*"
+    }
+   },
+   "got": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Programming is fun",
+     "regex": "aeiou*",
+     "replacement": "*"
+    }
+   }
+  },
+  {
+   "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "The cat sat on the mat with another cat",
+     "regex": "cat",
+     "replacement": "dog"
+    }
+   },
+   "got": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "The cat sat on the mat with another cat",
+     "regex": "cat",
+     "replacement": "dog"
+    }
+   }
+  }
+ ],
+ "text": "\n━━━ Output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    the subject's prompts, once: shape + types\n  ▸ ran in 6m 38s\n  ✔ finished\n  ✔ no traceback\n  ✘ valid JSON, right keys, right types\n      └─ 6 calls for 11 prompts\n\n━━━ Accuracy and time ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    compared with the expected calls\n  ✔ What is the sum of 2 and 3?\n  ✔ What is the sum of 265 and 345?\n  ✘ Greet shrek\n      └─ got no call (the program: function greet not found)\n  ✘ Greet john\n      └─ got no call (the program: function greet not found)\n  ✘ Reverse the string 'hello'\n      └─ got no call (the program: function reverse_string not found)\n  ✘ Reverse the string 'world'\n      └─ got no call (the program: function reverse_string not found)\n  ✘ What is the square root of 16?\n      └─ got no call (the program: invalid answer 'fn_get_square_root\", \"parameters\": {\"a\": 16, \"type\": \"number\"}}\\n\\nExplanation: The function `fn_get_square_root` calculates the square root of a given number. The parameter `a` is set to 16, and the `type` is specified as `number`, which is the appropriate data type for a number in this context. The JSON response provides the function name, its parameters, and the specific value for the parameter `a` as requested.': Extra data: line 3 column 1 (char 75))\n  ✔ Calculate the square root of 144\n  ✘ Replace all numbers in \"Hello 34 I'm 233 years old\" with\n      └─ got {\"source_string\": \"Hello 34 I'm 233 years old\", \"regex\": \"34\", \"replacement\": \"NUMBERS\"}\n  ✘ Replace all vowels in 'Programming is fun' with asterisk\n      └─ got {\"source_string\": \"Programming is fun\", \"regex\": \"aeiou*\", \"replacement\": \"*\"}\n  ✔ Substitute the word 'cat' with 'dog' in 'The cat sat on \n  ✘ accuracy 4/11 = 36% (target 90%)\n  ✘ time 6m 38s (limit 5m 00s)\n"
+}

@@ -1,0 +1,252 @@
+{
+ "fingerprint": {
+  "set": "a647301e5ab5e460",
+  "code": "b84b4b40429f72b5",
+  "model": "lfm",
+  "mode": "constrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "lfm",
+ "date": "2026-12-12 15:15",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  4,
+  5
+ ],
+ "right": [
+  9,
+  11
+ ],
+ "seconds": 41.2,
+ "verdicts": [
+  {
+   "prompt": "What is the sum of 2 and 3?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 2.0,
+     "b": 3.0
+    }
+   },
+   "got": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 2.0,
+     "b": 3.0
+    }
+   }
+  },
+  {
+   "prompt": "What is the sum of 265 and 345?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 265.0,
+     "b": 345.0
+    }
+   },
+   "got": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 265.0,
+     "b": 345.0
+    }
+   }
+  },
+  {
+   "prompt": "Greet shrek",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_greet",
+    "parameters": {
+     "name": "shrek"
+    }
+   },
+   "got": {
+    "name": "fn_greet",
+    "parameters": {
+     "name": "shrek"
+    }
+   }
+  },
+  {
+   "prompt": "Greet john",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_greet",
+    "parameters": {
+     "name": "john"
+    }
+   },
+   "got": {
+    "name": "fn_greet",
+    "parameters": {
+     "name": "john"
+    }
+   }
+  },
+  {
+   "prompt": "Reverse the string 'hello'",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "hello"
+    }
+   },
+   "got": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "hello"
+    }
+   }
+  },
+  {
+   "prompt": "Reverse the string 'world'",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "world"
+    }
+   },
+   "got": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "world"
+    }
+   }
+  },
+  {
+   "prompt": "What is the square root of 16?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 16.0
+    }
+   },
+   "got": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 16.0
+    }
+   }
+  },
+  {
+   "prompt": "Calculate the square root of 144",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 144.0
+    }
+   },
+   "got": {
+    "name": "fn_get_square_root",
+    "parameters": {
+     "a": 12.0
+    }
+   }
+  },
+  {
+   "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Hello 34 I'm 233 years old",
+     "regex": "[0-9]+",
+     "replacement": "NUMBERS"
+    }
+   },
+   "got": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "Hello 34 I'm 233 years old"
+    }
+   }
+  },
+  {
+   "prompt": "Replace all vowels in 'Programming is fun' with asterisks",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Programming is fun",
+     "regex": "[aeiouAEIOU]",
+     "replacement": "*"
+    }
+   },
+   "got": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Programming is fun",
+     "regex": "[aeiou]",
+     "replacement": "*"
+    }
+   }
+  },
+  {
+   "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "The cat sat on the mat with another cat",
+     "regex": "cat",
+     "replacement": "dog"
+    }
+   },
+   "got": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "The cat sat on the mat with another cat",
+     "regex": "cat",
+     "replacement": "dog"
+    }
+   }
+  }
+ ],
+ "text": "\n━━━ Output ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    the subject's prompts, once: shape + types\n  ▸ ran in 0m 41s\n  ✔ finished\n  ✔ no traceback\n  ✔ valid JSON, right keys, right types\n\n━━━ Accuracy and time ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    compared with the expected calls\n  ✔ What is the sum of 2 and 3?\n  ✔ What is the sum of 265 and 345?\n  ✔ Greet shrek\n  ✔ Greet john\n  ✔ Reverse the string 'hello'\n  ✔ Reverse the string 'world'\n  ✔ What is the square root of 16?\n  ✘ Calculate the square root of 144\n      └─ got {\"a\": 12.0}\n  ✘ Replace all numbers in \"Hello 34 I'm 233 years old\" with\n      └─ got {\"s\": \"Hello 34 I'm 233 years old\"}\n  ✔ Replace all vowels in 'Programming is fun' with asterisk\n  ✔ Substitute the word 'cat' with 'dog' in 'The cat sat on \n  ✘ accuracy 9/11 = 82% (target 90%)\n  ✔ time 0m 41s (limit 5m 00s)\n"
+}

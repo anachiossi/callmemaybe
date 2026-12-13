@@ -1,0 +1,49 @@
+[project]
+name = "callmemaybe"
+version = "0.1.0"
+description = "Natural language to function calls, via constrained decoding"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.0",
+    "llm-sdk",
+]
+
+[dependency-groups]
+# the --show bonus only: uv sync --group show (make show does it)
+show = [
+    "textual>=0.80",
+]
+dev = [
+    "flake8>=7.0",
+    "mypy>=1.11",
+]
+
+# a program, not a library: install only the dependencies
+[tool.uv]
+package = false
+
+# llm_sdk is not on PyPI: install it from its folder
+[tool.uv.sources]
+llm-sdk = { path = "llm_sdk", editable = true }
+
+# CPU-only torch: PyPI's adds 2.5 GB of GPU libraries
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+
+[tool.mypy]
+python_version = "3.10"
+exclude = ['^llm_sdk/', '^\.venv/', '^inquires/']
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+
+# llm_sdk is not ours: skip it, or mypy reads the wrong llm_sdk/ folder
+[[tool.mypy.overrides]]
+module = ["llm_sdk", "llm_sdk.*"]
+ignore_errors = true
+ignore_missing_imports = true
+follow_imports = "skip"

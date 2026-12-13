@@ -1,0 +1,7 @@
+[
+  {"name": "fn_\"quote", "description": "quote in function name", "parameters": {}},
+  {"name": "fn_\\back", "description": "backslash in function name", "parameters": {}},
+  {"name": "fn_\nline", "description": "newline in function name", "parameters": {}},
+  {"name": "fn_c", "description": "backslash in parameter name", "parameters": {"x\\y": {"type": "string"}}},
+  {"name": "fn_d", "description": "tab in parameter name", "parameters": {"x\ty": {"type": "number"}}}
+]

@@ -1,0 +1,189 @@
+{
+ "fingerprint": {
+  "set": "b1d43dbaba73fb0c",
+  "code": "b84b4b40429f72b5",
+  "model": "olmo",
+  "mode": "constrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "olmo",
+ "date": "2026-12-12 15:19",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  17,
+  17
+ ],
+ "right": null,
+ "seconds": null,
+ "verdicts": [
+  {
+   "prompt": "missing functions file",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: functions definition file not found: bonus/test/cases/errors/does_not_exist.json"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "missing input file",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: input file not found: bonus/test/cases/errors/does_not_exist.json"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "prompt": "functions file is not JSON",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: Invalid functions definition file: bonus/test/cases/errors/invalid.json"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "input file is not JSON",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: Invalid input file: bonus/test/cases/errors/invalid.json"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "functions is not a list",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: Expected a JSON list in bonus/test/cases/errors/not_a_list.json"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "input is not a list",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: Expected a JSON list in bonus/test/cases/errors/not_a_list.json"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "prompt": "input file is empty (0 bytes)",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: Invalid input file: bonus/test/cases/errors/empty_file.json"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "input file is not UTF-8",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: input file is not UTF-8 text: bonus/test/cases/errors/not_utf8.json"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "input is a folder",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: input path is not a file: bonus/test/cases/errors"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "input file not readable",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: Cannot read input file /tmp/cmm_tests_zjthe8ca/olmo_constrained/locked.json: [Errno"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "no functions at all",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: no valid functions found"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "no prompts at all",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: no valid prompts found"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "only bad functions",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: skipping entry: name: Field required",
+    "5 problem(s), details in data/reports/errors.json",
+    "error: no valid functions found"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "unsafe chars in names",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: skipping entry: parameters: invalid parameter name: 'x\\ty'",
+    "5 problem(s), details in data/reports/errors.json",
+    "error: no valid functions found"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "only bad prompts",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "error: skipping entry: prompt: Input should be a valid string",
+    "4 problem(s), details in data/reports/errors.json",
+    "error: no valid prompts found"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "unknown option --bogus",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "[--input INPUT_FILE] [--output OUTPUT_FILE]",
+    "[--model MODEL]",
+    "python -m src: error: unrecognized arguments: --bogus"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "prompt": "output cannot be written (runs the model on 1 prompt)",
+   "ok": true,
+   "tests": "",
+   "said": [
+    "model OLMo-2-1B loaded",
+    "prompt 1/1 decoded: {\"prompt\": \"What is the sum of 2 and 3?\", \"name\": \"fn_add_numbers\", \"p",
+    "error: Cannot write file /tmp/cmm_tests_zjthe8ca/olmo_constrained/blocker/out.json: [Errno"
+   ],
+   "seconds": 40.7
+  }
+ ],
+ "text": "\n━━━ Errors ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    broken inputs: a message, no traceback\n  ▸ missing functions file (0.2s) ✔\n      │ error: functions definition file not found: bonus/test/cases/errors/does_not_exist.json\n  ▸ missing input file (0.4s) ✔\n      │ error: input file not found: bonus/test/cases/errors/does_not_exist.json\n  ▸ functions file is not JSON (0.2s) ✔\n      │ error: Invalid functions definition file: bonus/test/cases/errors/invalid.json\n  ▸ input file is not JSON (0.2s) ✔\n      │ error: Invalid input file: bonus/test/cases/errors/invalid.json\n  ▸ functions is not a list (0.2s) ✔\n      │ error: Expected a JSON list in bonus/test/cases/errors/not_a_list.json\n  ▸ input is not a list (0.4s) ✔\n      │ error: Expected a JSON list in bonus/test/cases/errors/not_a_list.json\n  ▸ input file is empty (0 bytes) (0.2s) ✔\n      │ error: Invalid input file: bonus/test/cases/errors/empty_file.json\n  ▸ input file is not UTF-8 (0.2s) ✔\n      │ error: input file is not UTF-8 text: bonus/test/cases/errors/not_utf8.json\n  ▸ input is a folder (0.2s) ✔\n      │ error: input path is not a file: bonus/test/cases/errors\n  ▸ input file not readable (0.2s) ✔\n      │ error: Cannot read input file /tmp/cmm_tests_zjthe8ca/olmo_constrained/locked.json: [Errno\n  ▸ no functions at all (0.2s) ✔\n      │ error: no valid functions found\n  ▸ no prompts at all (0.2s) ✔\n      │ error: no valid prompts found\n  ▸ only bad functions (0.2s) ✔\n      │ error: skipping entry: name: Field required\n      │ 5 problem(s), details in data/reports/errors.json\n      │ error: no valid functions found\n  ▸ unsafe chars in names (0.2s) ✔\n      │ error: skipping entry: parameters: invalid parameter name: 'x\\ty'\n      │ 5 problem(s), details in data/reports/errors.json\n      │ error: no valid functions found\n  ▸ only bad prompts (0.2s) ✔\n      │ error: skipping entry: prompt: Input should be a valid string\n      │ 4 problem(s), details in data/reports/errors.json\n      │ error: no valid prompts found\n  ▸ unknown option --bogus (0.2s) ✔\n      │ [--input INPUT_FILE] [--output OUTPUT_FILE]\n      │ [--model MODEL]\n      │ python -m src: error: unrecognized arguments: --bogus\n  ▸ output cannot be written (runs the model on 1 prompt) (40.7s) ✔\n      │ model OLMo-2-1B loaded\n      │ prompt 1/1 decoded: {\"prompt\": \"What is the sum of 2 and 3?\", \"name\": \"fn_add_numbers\", \"p\n      │ error: Cannot write file /tmp/cmm_tests_zjthe8ca/olmo_constrained/blocker/out.json: [Errno\n"
+}

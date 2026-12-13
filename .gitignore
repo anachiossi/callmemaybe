@@ -1,0 +1,36 @@
+# 42 material: kept locally, never published
+*.pdf
+study/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+
+# Program output: rebuilt by every run
+data/output/
+data/reports/
+# make test's dated folders: the finished sets are kept in saved/
+bonus/test/results/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Windows / WSL / Mac
+*:Zone.Identifier
+*.Zone.Identifier
+Thumbs.db
+desktop.ini
+*.lnk
+.DS_Store

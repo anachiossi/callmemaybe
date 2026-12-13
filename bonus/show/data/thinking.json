@@ -1,0 +1,177 @@
+{
+ "about": "Qwen3-0.6B on the peers test set, with and without thinking first",
+ "how": "thinking: Qwen writes its reasoning freely (up to 512 tokens), it goes inside <think>...</think>, then the normal constrained decoder writes the call",
+ "model": "Qwen3-0.6B",
+ "set": "peers",
+ "machine": "i7-10510U laptop, CPU only",
+ "date": "2026-12-06",
+ "plain_seconds": 309.0,
+ "thinking_seconds": 7345.9,
+ "prompts": [
+  {
+   "prompt": "What time is it?",
+   "expected": "fn_get_time",
+   "plain": {
+    "ok": false,
+    "name": "fn_get_time_in_city"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_get_time",
+    "tokens": 71,
+    "seconds": 272.7,
+    "thought": "Okay, the user is asking, \"What time is it?\" Let me check the available functions. There's fn_get_time() which gets the current local time. Since the question is straightforward, I should call that function. No other parameters are needed here. I don't see any other functions related to time, so this should be the right choice."
+   }
+  },
+  {
+   "prompt": "Tell me the current time",
+   "expected": "fn_get_time",
+   "plain": {
+    "ok": false,
+    "name": "fn_get_time_in_city"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_get_time",
+    "tokens": 67,
+    "seconds": 257.7,
+    "thought": "Okay, the user is asking for the current time. Let me check which function I can use here. The available functions include fn_get_time(), which seems straightforward. I don't see any other functions related to time, so I should call fn_get_time(). No need for any other parameters here. Just return the current local time."
+   }
+  },
+  {
+   "prompt": "What's the time in Tokyo?",
+   "expected": "fn_get_time_in_city",
+   "plain": {
+    "ok": true,
+    "name": "fn_get_time_in_city"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_get_time_in_city",
+    "tokens": 102,
+    "seconds": 488.3,
+    "thought": "Okay, the user is asking for the time in Tokyo. Let me check which function to use. The available functions include fn_get_time() and fn_get_time_in_city(). The question is about the current time in a specific city, so I should use fn_get_time_in_city with the city parameter set to \"Tokyo\". I need to make sure that the function is called correctly. Since the user didn't mention any other details, just the city, I'll call that function and return the result."
+   }
+  },
+  {
+   "prompt": "What time is it in Lisbon?",
+   "expected": "fn_get_time_in_city",
+   "plain": {
+    "ok": true,
+    "name": "fn_get_time_in_city"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_get_time_in_city",
+    "tokens": 152,
+    "seconds": 727.6,
+    "thought": "Okay, the user is asking for the current time in Lisbon. Let me check the available functions. There's fn_get_time() which gets the local time. But wait, the function fn_get_time_in_city is also available, which takes a city name. The user specifically mentioned Lisbon, so I should use fn_get_time_in_city with the city parameter set to \"Lisbon\". That should retrieve the time in Lisbon. I don't need to call fn_get_time because the city is specified. Let me make sure there's no other function that's relevant here. No, the other functions are for booking flights, sending emails, scheduling reminders, or home tasks. So the correct function to call is fn_get_time_in_city with the city parameter."
+   }
+  },
+  {
+   "prompt": "Alice Dupont flies to Tokyo, seat 42, with luggage, price 350.5",
+   "expected": "fn_book_flight",
+   "plain": {
+    "ok": true,
+    "name": "fn_book_flight"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_book_flight",
+    "tokens": 172,
+    "seconds": 907.5,
+    "thought": "Okay, let's see. The user is asking about Alice Dupont flying to Tokyo with specific details. The function they need is fn_book_flight. Let me check the parameters: passenger_name, seat_number, price, has_luggage, destination. The user provided all these: Alice Dupont, seat 42, price 350.5, has luggage, destination Tokyo. So I need to call the function with these arguments. I should make sure the parameters are correctly formatted. The function expects strings for each parameter. The destination is a string, so that's fine. The other parameters are numbers, so 42 and 350.5 are okay. No optional parameters here, so the function call should be straightforward. I don't see any other functions needed here. Just return the function call with the provided details."
+   }
+  },
+  {
+   "prompt": "Bob Martin needs a flight to Berlin: seat 7, price 120, no bags.",
+   "expected": "fn_book_flight",
+   "plain": {
+    "ok": true,
+    "name": "fn_book_flight"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_book_flight",
+    "tokens": 209,
+    "seconds": 1053.6,
+    "thought": "Okay, let's see. The user is Bob Martin who needs a flight to Berlin. The details given are seat number 7, price 120, and no luggage. I need to check which function to use here.\n\nLooking at the available functions, there's fn_book_flight. The parameters for that function are passenger_name, seat_number, price, has_luggage, and destination. The user provided all these details: Bob Martin, seat 7, price 120, no bags, destination Berlin. \n\nSo, I should call fn_book_flight with those parameters. The has_luggage parameter is set to false since there are no bags. The destination is Berlin. I need to make sure the order of the parameters is correct. The function expects passenger_name, then seat_number, price, has_luggage, destination. All are provided here. \n\nNo other functions seem relevant here. The other functions are for time, sending emails, scheduling reminders, or home tasks. So the correct function is fn_book_flight."
+   }
+  },
+  {
+   "prompt": "Email boss@example.com, cc me@example.com, subject \"Report\", body \"Done.\"",
+   "expected": "fn_send_email",
+   "plain": {
+    "ok": true,
+    "name": "fn_send_email"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_send_email",
+    "tokens": 139,
+    "seconds": 621.6,
+    "thought": "Okay, let's see. The user wants to send an email to their boss, include their own email as CC, with a subject and body. The function provided is fn_send_email. I need to check if all the parameters are correctly provided. The parameters are to, subject, body, and cc. The user provided all of them: to is boss@example.com, subject is \"Report\", body is \"Done.\", and cc is me@example.com. So I should call fn_send_email with these arguments. No other parameters are needed here. Let me make sure there's no typo in the parameters. Looks good. So the correct function call should be fn_send_email with those values."
+   }
+  },
+  {
+   "prompt": "Remind me to \"check the oven\" in half an hour, just once.",
+   "expected": "fn_schedule_reminder",
+   "plain": {
+    "ok": true,
+    "name": "fn_schedule_reminder"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_schedule_reminder",
+    "tokens": 119,
+    "seconds": 551.0,
+    "thought": "Okay, the user wants to remind them to check the oven in half an hour once. Let me see which function to use here. The available functions include schedule_reminder. The parameters for schedule_reminder are message, minutes_from_now, and repeat. The user's message is \"check the oven\", the time to remind is half an hour, which is 30 minutes. They want it once, so repeat should be false. So I need to call schedule_reminder with message \"check the oven\", minutes_from_now 30, and repeat false. That should do it."
+   }
+  },
+  {
+   "prompt": "Remind me every 2 hours to \"drink water\".",
+   "expected": "fn_schedule_reminder",
+   "plain": {
+    "ok": false,
+    "name": "fn_schedule_reminder"
+   },
+   "thinking": {
+    "ok": false,
+    "name": "fn_schedule_reminder",
+    "tokens": 151,
+    "seconds": 740.5,
+    "thought": "Okay, the user wants to remind them every 2 hours to \"drink water\". Let me check the available functions. There's a function called schedule_reminder that takes a message, minutes_from_now, and repeat. The message here is \"drink water\", and the minutes from now should be 2 hours. The repeat parameter is optional, so I can leave it as false unless specified. I need to call this function with those parameters. Let me make sure the minutes are in the correct format. 2 hours is 120 minutes, so minutes_from_now should be 120. The function will schedule the reminder to fire after 2 hours, and since repeat is false, it won't repeat. That should do it."
+   }
+  },
+  {
+   "prompt": "Buy milk in 2 days, notify me when done.",
+   "expected": "fn_home_do_task",
+   "plain": {
+    "ok": false,
+    "name": "fn_book_flight"
+   },
+   "thinking": {
+    "ok": true,
+    "name": "fn_home_do_task",
+    "tokens": 130,
+    "seconds": 673.2,
+    "thought": "Okay, the user wants to buy milk in 2 days and notify them when it's done. Let me check the available functions.\n\nLooking at the functions provided, there's fn_home_do_task. The parameters are task, days, and notify. The task here is \"Buy milk\", days is 2, and notify is true. \n\nSo I need to call fn_home_do_task with these parameters. The other functions don't seem relevant here. The user didn't mention anything about sending an email or scheduling a reminder, so the correct function to use is fn_home_do_task. I should make sure the parameters are correctly set as specified."
+   }
+  },
+  {
+   "prompt": "Water the plants in 3 days, no need to tell me.",
+   "expected": "fn_home_do_task",
+   "plain": {
+    "ok": true,
+    "name": "fn_home_do_task"
+   },
+   "thinking": {
+    "ok": false,
+    "name": "fn_home_do_task",
+    "tokens": 192,
+    "seconds": 1052.2,
+    "thought": "Okay, the user wants to water the plants in 3 days. They said \"no need to tell me\" which probably means they don't want me to explain further. But I need to check if there's any function related to watering plants. Let me look at the available functions.\n\nThe functions provided are: fn_get_time(), fn_get_time_in_city(), fn_book_flight(), fn_send_email(), fn_schedule_reminder(), and fn_home_do_task(). None of these functions seem to handle watering plants. The home_do_task function might be related, but it's for scheduling tasks by days and notifying. Since there's no function for watering plants, I should inform the user that I can't perform that action and maybe suggest they check the home_do_task function if they need to schedule a task. But the user explicitly said \"no need to tell me,\" so maybe just confirm that I can't help with that and ask if they need anything else."
+   }
+  }
+ ]
+}

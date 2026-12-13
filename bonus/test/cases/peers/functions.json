@@ -1,0 +1,8 @@
+[
+  {"name": "fn_get_date_and_time", "description": "Get the current local date and time, like the date command.", "parameters": {}, "returns": {"type": "string"}},
+  {"name": "fn_get_time_in_city", "description": "Get the current time in a given city.", "parameters": {"city": {"type": "string"}}, "returns": {"type": "string"}},
+  {"name": "fn_book_flight", "description": "Book a flight for a passenger to a destination, with seat and luggage info.", "parameters": {"passenger_name": {"type": "string"}, "seat_number": {"type": "integer"}, "price": {"type": "number"}, "has_luggage": {"type": "boolean"}, "destination": {"type": "string"}}, "returns": {"type": "string"}},
+  {"name": "fn_send_email", "description": "Send an email with a subject and body, optionally cc'ing someone.", "parameters": {"to": {"type": "string"}, "subject": {"type": "string"}, "body": {"type": "string"}, "cc": {"type": "string"}}, "returns": {"type": "boolean"}},
+  {"name": "fn_schedule_reminder", "description": "Schedule a reminder message to fire after a delay in minutes, optionally repeating.", "parameters": {"message": {"type": "string"}, "minutes_from_now": {"type": "integer"}, "repeat": {"type": "boolean"}}, "returns": {"type": "integer"}},
+  {"name": "fn_home_do_task", "description": "Have the smart home do a task by itself a number of days from now; optionally notify when it is done.", "parameters": {"task": {"type": "string"}, "days": {"type": "integer"}, "notify": {"type": "boolean"}}, "returns": {"type": "boolean"}}
+]

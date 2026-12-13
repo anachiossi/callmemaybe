@@ -1,0 +1,8 @@
+[
+  {"name": "fn_add_numbers", "description": "Add two numbers together and return their sum.", "parameters": {"a": {"type": "number"}, "b": {"type": "number"}}, "returns": {"type": "number"}},
+  {"name": "fn_subtract_numbers", "description": "Subtract b from a and return the difference (a - b).", "parameters": {"a": {"type": "number"}, "b": {"type": "number"}}, "returns": {"type": "number"}},
+  {"name": "fn_divide_numbers", "description": "Divide the dividend by the divisor and return the quotient.", "parameters": {"dividend": {"type": "number"}, "divisor": {"type": "number"}}, "returns": {"type": "number"}},
+  {"name": "fn_reverse_string", "description": "Reverse a string and return the reversed result.", "parameters": {"s": {"type": "string"}}, "returns": {"type": "string"}},
+  {"name": "fn_count_occurrences", "description": "Count how many times a substring appears in a text.", "parameters": {"text": {"type": "string"}, "substring": {"type": "string"}, "case_sensitive": {"type": "boolean"}}, "returns": {"type": "integer"}},
+  {"name": "fn_substitute_string_with_regex", "description": "Replace all occurrences matching a regex pattern in a string.", "parameters": {"source_string": {"type": "string"}, "regex": {"type": "string"}, "replacement": {"type": "string"}}, "returns": {"type": "string"}}
+]

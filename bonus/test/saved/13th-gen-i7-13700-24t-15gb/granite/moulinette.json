@@ -1,0 +1,254 @@
+{
+ "fingerprint": {
+  "set": "270e373fb655d958",
+  "code": "b84b4b40429f72b5",
+  "model": "granite",
+  "mode": "constrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "granite",
+ "date": "2026-12-12 15:12",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  4,
+  4
+ ],
+ "right": [
+  10,
+  11
+ ],
+ "seconds": 48.6,
+ "verdicts": [
+  {
+   "prompt": "What is the product of 3 and 5?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_multiply_numbers",
+    "parameters": {
+     "a": 3.0,
+     "b": 5.0
+    }
+   },
+   "got": {
+    "name": "fn_multiply_numbers",
+    "parameters": {
+     "a": 3.0,
+     "b": 5.0
+    }
+   }
+  },
+  {
+   "prompt": "What is the product of 12 and 4?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_multiply_numbers",
+    "parameters": {
+     "a": 12.0,
+     "b": 4.0
+    }
+   },
+   "got": {
+    "name": "fn_multiply_numbers",
+    "parameters": {
+     "a": 12.0,
+     "b": 4.0
+    }
+   }
+  },
+  {
+   "prompt": "Is 4 an even number?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_is_even",
+    "parameters": {
+     "n": 4
+    }
+   },
+   "got": {
+    "name": "fn_is_even",
+    "parameters": {
+     "n": 4
+    }
+   }
+  },
+  {
+   "prompt": "Is 7 an even number?",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_is_even",
+    "parameters": {
+     "n": 7
+    }
+   },
+   "got": {
+    "name": "fn_is_even",
+    "parameters": {
+     "n": 7
+    }
+   }
+  },
+  {
+   "prompt": "Calculate compound interest on 1234567.89 at 0.0375 rate for 23 years",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_calculate_compound_interest",
+    "parameters": {
+     "principal": 1234567.89,
+     "rate": 0.0375,
+     "years": 23
+    }
+   },
+   "got": {
+    "name": "fn_calculate_compound_interest",
+    "parameters": {
+     "principal": 1234567.89,
+     "rate": 0.0375,
+     "years": 23
+    }
+   }
+  },
+  {
+   "prompt": "Execute SQL query 'SELECT * FROM users' on the production database",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_execute_sql_query",
+    "parameters": {
+     "query": "SELECT * FROM users",
+     "database": "production"
+    }
+   },
+   "got": {
+    "name": "fn_execute_sql_query",
+    "parameters": {
+     "query": "SELECT * FROM users",
+     "database": "production"
+    }
+   }
+  },
+  {
+   "prompt": "Run the query 'INSERT INTO logs VALUES (1, 2, 3)' on the system database",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_execute_sql_query",
+    "parameters": {
+     "query": "INSERT INTO logs VALUES (1, 2, 3)",
+     "database": "system"
+    }
+   },
+   "got": {
+    "name": "fn_execute_sql_query",
+    "parameters": {
+     "query": "INSERT INTO logs VALUES (1, 2, 3)",
+     "database": "system"
+    }
+   }
+  },
+  {
+   "prompt": "Read the file at /home/user/data.json with utf-8 encoding",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_read_file",
+    "parameters": {
+     "path": "/home/user/data.json",
+     "encoding": "utf-8"
+    }
+   },
+   "got": {
+    "name": "fn_read_file",
+    "parameters": {
+     "path": "/home/user/data.json",
+     "encoding": "utf-8"
+    }
+   }
+  },
+  {
+   "prompt": "Read C:\\Users\\john\\config.ini with latin-1 encoding",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_read_file",
+    "parameters": {
+     "path": "C:\\Users\\john\\config.ini",
+     "encoding": "latin-1"
+    }
+   },
+   "got": {
+    "name": "fn_read_file",
+    "parameters": {
+     "path": "C:\\Users\\john\\config.ini",
+     "encoding": "latin-1"
+    }
+   }
+  },
+  {
+   "prompt": "Format template: Hello {user}'s profile!",
+   "ok": true,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_format_template",
+    "parameters": {
+     "template": "Hello {user}'s profile!"
+    }
+   },
+   "got": {
+    "name": "fn_format_template",
+    "parameters": {
+     "template": "Hello {user}'s profile!"
+    }
+   }
+  },
+  {
+   "prompt": "Format template: Say \"hello\" to {name}",
+   "ok": false,
+   "category": "",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_format_template",
+    "parameters": {
+     "template": "Say \"hello\" to {name}"
+    }
+   },
+   "got": {
+    "name": "fn_format_template",
+    "parameters": {
+     "template": "Hello to {name}!"
+    }
+   }
+  }
+ ],
+ "text": "\n━━━ Moulinette ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    the private set: 6 new functions, 11 prompts\n  ✔ finished, no traceback\n  ✔ valid JSON, right keys, right types\n  ✔ What is the product of 3 and 5?\n  ✔ What is the product of 12 and 4?\n  ✔ Is 4 an even number?\n  ✔ Is 7 an even number?\n  ✔ Calculate compound interest on 1234567.89 at 0.0375 rate\n  ✔ Execute SQL query 'SELECT * FROM users' on the productio\n  ✔ Run the query 'INSERT INTO logs VALUES (1, 2, 3)' on the\n  ✔ Read the file at /home/user/data.json with utf-8 encodin\n  ✔ Read C:\\Users\\john\\config.ini with latin-1 encoding\n  ✔ Format template: Hello {user}'s profile!\n  ✘ Format template: Say \"hello\" to {name}\n      └─ got {\"template\": \"Hello to {name}!\"}\n  ▸ moulinette's own scale (100% PERFECT, 70% PASSED): PASSED\n  ✔ accuracy 10/11 = 91% (target 90%)\n  ✔ time 0m 48s (limit 5m 00s)\n"
+}

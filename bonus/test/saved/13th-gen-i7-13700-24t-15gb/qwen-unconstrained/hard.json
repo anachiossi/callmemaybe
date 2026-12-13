@@ -1,0 +1,260 @@
+{
+ "fingerprint": {
+  "set": "fd8fb75919ad1164",
+  "code": "b84b4b40429f72b5",
+  "model": "qwen",
+  "mode": "unconstrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "qwen unconstrained",
+ "date": "2026-12-10 16:03",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  4,
+  4
+ ],
+ "right": [
+  10,
+  11
+ ],
+ "seconds": 170.1,
+ "verdicts": [
+  {
+   "prompt": "Take 17 from 90",
+   "ok": true,
+   "category": "word order",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": 90.0,
+     "b": 17.0
+    }
+   },
+   "got": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": 90,
+     "b": 17
+    }
+   }
+  },
+  {
+   "prompt": "I have 8 boxes and I have to split equally 24 eggs. How many per box?",
+   "ok": true,
+   "category": "word order",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_divide_numbers",
+    "parameters": {
+     "dividend": 24.0,
+     "divisor": 8.0
+    }
+   },
+   "got": {
+    "name": "fn_divide_numbers",
+    "parameters": {
+     "dividend": 24,
+     "divisor": 8
+    }
+   }
+  },
+  {
+   "prompt": "Subtract 3 from -10",
+   "ok": true,
+   "category": "word order",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": -10.0,
+     "b": 3.0
+    }
+   },
+   "got": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": -10,
+     "b": 3
+    }
+   }
+  },
+  {
+   "prompt": "Add seven and a half to twelve.",
+   "ok": true,
+   "category": "number formats",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 7.5,
+     "b": 12.0
+    }
+   },
+   "got": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 12,
+     "b": 7.5
+    }
+   }
+  },
+  {
+   "prompt": "Add 1,000 and 250.",
+   "ok": true,
+   "category": "number formats",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 1000.0,
+     "b": 250.0
+    }
+   },
+   "got": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 1000,
+     "b": 250
+    }
+   }
+  },
+  {
+   "prompt": "What's the difference between 10 and 3?",
+   "ok": true,
+   "category": "plain words",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": 10.0,
+     "b": 3.0
+    }
+   },
+   "got": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": 10,
+     "b": 3
+    }
+   }
+  },
+  {
+   "prompt": "What is half of 50?",
+   "ok": true,
+   "category": "plain words",
+   "scored": true,
+   "tests": "the 2 is not written: it hides in the word half",
+   "expected": {
+    "name": "fn_divide_numbers",
+    "parameters": {
+     "dividend": 50.0,
+     "divisor": 2.0
+    }
+   },
+   "got": {
+    "name": "fn_divide_numbers",
+    "parameters": {
+     "dividend": 50,
+     "divisor": 2
+    }
+   }
+  },
+  {
+   "prompt": "Reverse the text: it's 5 o'clock",
+   "ok": true,
+   "category": "strings",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "it's 5 o'clock"
+    }
+   },
+   "got": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "it's 5 o'clock"
+    }
+   }
+  },
+  {
+   "prompt": "Reverse '😀 ok'",
+   "ok": true,
+   "category": "strings",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "😀 ok"
+    }
+   },
+   "got": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "😀 ok"
+    }
+   }
+  },
+  {
+   "prompt": "Count how many times 'the' appears in 'The theme of the thesis', ignoring case.",
+   "ok": true,
+   "category": "counting",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_count_occurrences",
+    "parameters": {
+     "text": "The theme of the thesis",
+     "substring": "the",
+     "case_sensitive": false
+    }
+   },
+   "got": {
+    "name": "fn_count_occurrences",
+    "parameters": {
+     "text": "The theme of the thesis",
+     "substring": "the",
+     "case_sensitive": false
+    }
+   }
+  },
+  {
+   "prompt": "Replace every digit in 'Call 555-0199' with #.",
+   "ok": false,
+   "category": "regex",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Call 555-0199",
+     "regex": "[0-9]",
+     "replacement": "#"
+    }
+   },
+   "got": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Call 555-0199",
+     "regex": "digit",
+     "replacement": "#"
+    }
+   }
+  }
+ ],
+ "text": "\n━━━ Hard ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    11 tricky prompts on 6 functions, by category\n  ✔ finished, no traceback\n  ✔ valid JSON, right keys, right types\n  ✔ word order      Take 17 from 90\n  ✔ word order      I have 8 boxes and I have to split equally 24 eg\n  ✔ word order      Subtract 3 from -10\n  ✔ number formats  Add seven and a half to twelve.\n  ✔ number formats  Add 1,000 and 250.\n  ✔ plain words     What's the difference between 10 and 3?\n  ✔ plain words     What is half of 50?\n  ✔ strings         Reverse the text: it's 5 o'clock\n  ✔ strings         Reverse '😀 ok'\n  ✔ counting        Count how many times 'the' appears in 'The theme\n  ✘ regex           Replace every digit in 'Call 555-0199' with #.\n      └─ got fn_substitute_string_with_regex {\"source_string\": \"Call 555-0199\", \"regex\": \"digit\", \"replacement\": \"#\"}\n  ▸ by category\n      word order       3/3 \n      number formats   2/2 \n      plain words      2/2 \n      strings          2/2 \n      counting         1/1 \n      regex            0/1 \n  ✔ accuracy 10/11 = 91% (target 90%)\n  ✔ time 2m 50s (limit 5m 00s)\n"
+}

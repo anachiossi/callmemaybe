@@ -1,0 +1,194 @@
+{
+ "fingerprint": {
+  "set": "fd8fb75919ad1164",
+  "code": "b84b4b40429f72b5",
+  "model": "granite",
+  "mode": "unconstrained",
+  "machine": "13th-gen-i7-13700-24t-15gb"
+ },
+ "label": "granite unconstrained",
+ "date": "2026-12-10 16:27",
+ "machine": {
+  "name": "13th-gen-i7-13700-24t-15gb",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "threads": "24",
+  "memory": "15"
+ },
+ "checks": [
+  2,
+  4
+ ],
+ "right": [
+  0,
+  11
+ ],
+ "seconds": 101.1,
+ "verdicts": [
+  {
+   "prompt": "Take 17 from 90",
+   "ok": false,
+   "category": "word order",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": 90.0,
+     "b": 17.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "I have 8 boxes and I have to split equally 24 eggs. How many per box?",
+   "ok": false,
+   "category": "word order",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_divide_numbers",
+    "parameters": {
+     "dividend": 24.0,
+     "divisor": 8.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Subtract 3 from -10",
+   "ok": false,
+   "category": "word order",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": -10.0,
+     "b": 3.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Add seven and a half to twelve.",
+   "ok": false,
+   "category": "number formats",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 7.5,
+     "b": 12.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Add 1,000 and 250.",
+   "ok": false,
+   "category": "number formats",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_add_numbers",
+    "parameters": {
+     "a": 1000.0,
+     "b": 250.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "What's the difference between 10 and 3?",
+   "ok": false,
+   "category": "plain words",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_subtract_numbers",
+    "parameters": {
+     "a": 10.0,
+     "b": 3.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "What is half of 50?",
+   "ok": false,
+   "category": "plain words",
+   "scored": true,
+   "tests": "the 2 is not written: it hides in the word half",
+   "expected": {
+    "name": "fn_divide_numbers",
+    "parameters": {
+     "dividend": 50.0,
+     "divisor": 2.0
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Reverse the text: it's 5 o'clock",
+   "ok": false,
+   "category": "strings",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "it's 5 o'clock"
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Reverse '😀 ok'",
+   "ok": false,
+   "category": "strings",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_reverse_string",
+    "parameters": {
+     "s": "😀 ok"
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Count how many times 'the' appears in 'The theme of the thesis', ignoring case.",
+   "ok": false,
+   "category": "counting",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_count_occurrences",
+    "parameters": {
+     "text": "The theme of the thesis",
+     "substring": "the",
+     "case_sensitive": false
+    }
+   },
+   "got": null
+  },
+  {
+   "prompt": "Replace every digit in 'Call 555-0199' with #.",
+   "ok": false,
+   "category": "regex",
+   "scored": true,
+   "tests": "",
+   "expected": {
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+     "source_string": "Call 555-0199",
+     "regex": "[0-9]",
+     "replacement": "#"
+    }
+   },
+   "got": null
+  }
+ ],
+ "text": "\n━━━ Hard ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n    11 tricky prompts on 6 functions, by category\n  ✔ finished, no traceback\n  ✘ valid JSON, right keys, right types\n      └─ no output file was written\n  ✘ word order      Take 17 from 90\n      └─ got no call\n  ✘ word order      I have 8 boxes and I have to split equally 24 eg\n      └─ got no call\n  ✘ word order      Subtract 3 from -10\n      └─ got no call\n  ✘ number formats  Add seven and a half to twelve.\n      └─ got no call\n  ✘ number formats  Add 1,000 and 250.\n      └─ got no call\n  ✘ plain words     What's the difference between 10 and 3?\n      └─ got no call\n  ✘ plain words     What is half of 50?\n      (the 2 is not written: it hides in the word half)\n      └─ got no call\n  ✘ strings         Reverse the text: it's 5 o'clock\n      └─ got no call\n  ✘ strings         Reverse '😀 ok'\n      └─ got no call\n  ✘ counting        Count how many times 'the' appears in 'The theme\n      └─ got no call\n  ✘ regex           Replace every digit in 'Call 555-0199' with #.\n      └─ got no call\n  ▸ by category\n      word order       0/3 \n      number formats   0/2 \n      plain words      0/2 \n      strings          0/2 \n      counting         0/1 \n      regex            0/1 \n  ✘ accuracy 0/11 = 0% (target 90%)\n  ✔ time 1m 41s (limit 5m 00s)\n"
+}
